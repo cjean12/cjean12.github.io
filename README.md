@@ -1,7 +1,7 @@
 # Predicting NYC Rodent Service Complaints
 Collaborators: Moataz Abdelaziz, Joseph Louis, Cyndie Jean, and Autumn Salcedo
 
-# Introduction
+# 1. Introduction
 
 We are using the NYC 311 Service Request dataset from NYC Open Data. We will focus on rodent complaints from 2021-2025. We choose this topic for numerous reasons. First, the dataset is quite large and it deals with real-life problems. With a dataset this large, it will require us to do some data processing and cleaning. That will be discussed in further details in the next section. The second reason we choose to work with data from New York City (NYC) specifically is because as a group, we all had similar experiences of seeing rodents across NYC. Rodents are something that is common in NYC, and it is even synonymous when people think of a big city like NYC.
 
@@ -13,12 +13,12 @@ With this dataset, our main goal is to analyze temporal and spatial patterns of 
   
 Understanding these patterns/relationships will help us pinpoint time and places with high quantities of complaints.
 
-# Data Preprocessing and Data Cleaning
+# 2. Data Preprocessing and Data Cleaning
 For our dataset, we will be using data from [NYC Open Data](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9/about_data). We will go to the Data tab, and then click on the Action drop-down to choose query data. It will bring us to a page where we can filter the dataset. We will add the following filters:
 - Created Date is between January 1, 2021 and December 31,2025
 - Problem (formerly Complaint Type) is Rodent
 
-Once those filters have been applied, you can go ahead and click export. Once the file is downloaded as a CSV, you can save it as "queryed_dataset.csv"
+Once those filters have been applied, you can go ahead and click export. Once the file is downloaded as a CSV, you can save it as "queryed_dataset.csv" There should be 19,716 records reported using the filters. In order to complete this project we will be using the following imports.
  
   **Imports** 
 ```python    
@@ -45,6 +45,7 @@ df.columns = (df.columns.str.strip().str.lower()
 ```python
 print(df.shape, df.columns.tolist())
 ```
+    Output: (192716, 44) ['unique_key', 'created_date', 'closed_date', 'agency', 'agency_name', 'complaint_type', 'descriptor', 'additional_details', 'location_type', 'incident_zip', 'incident_address', 'street_name', 'cross_street_1', 'cross_street_2', 'intersection_street_1', 'intersection_street_2', 'address_type', 'city', 'landmark', 'facility_type', 'status', 'due_date', 'resolution_description', 'resolution_action_updated_date', 'community_board', 'council_district', 'police_precinct', 'bbl', 'borough', 'x_coordinate_state_plane', 'y_coordinate_state_plane', 'open_data_channel_type', 'park_facility_name', 'park_borough', 'vehicle_type', 'taxi_company_borough', 'taxi_pick_up_location', 'bridge_highway_name', 'bridge_highway_direction', 'road_ramp', 'bridge_highway_segment', 'latitude', 'longitude', 'location']
 
 ```python
 date_fmt = "%m/%d/%Y %I:%M:%S %p"
@@ -109,6 +110,64 @@ print("Number of Complaints and Columns")
 print(df.shape)
 print(df.dtypes.to_string())
 ```
+**Output:**
+```text
+Number of Complaints and Columns
+(192716, 53)
+unique_key                                object
+created_date                      datetime64[ns]
+closed_date                       datetime64[ns]
+agency                                    object
+agency_name                               object
+complaint_type                            object
+descriptor                              category
+additional_details                      category
+location_type                           category
+incident_zip                              object
+incident_address                          object
+street_name                               object
+cross_street_1                            object
+cross_street_2                            object
+intersection_street_1                     object
+intersection_street_2                     object
+address_type                            category
+city                                    category
+landmark                                  object
+facility_type                            float64
+status                                  category
+due_date                                 float64
+resolution_description                    object
+resolution_action_updated_date    datetime64[ns]
+community_board                           object
+council_district                           Int64
+police_precinct                            Int64
+bbl                                       object
+borough                                 category
+x_coordinate_state_plane                   Int64
+y_coordinate_state_plane                   Int64
+open_data_channel_type                  category
+park_facility_name                        object
+park_borough                              object
+vehicle_type                             float64
+taxi_company_borough                     float64
+taxi_pick_up_location                    float64
+bridge_highway_name                      float64
+bridge_highway_direction                 float64
+road_ramp                                float64
+bridge_highway_segment                   float64
+latitude                                 float64
+longitude                                float64
+location                                  object
+year                                       int32
+month                                      int32
+year_month                             period[M]
+day_of_week                             category
+hour                                       int32
+season                                  category
+resolution_days                          float64
+community_board_num                        Int64
+inspection_outcome                      category
+```
 After we have parsed and transformed the data, we can now organize the data a bit.
 
 ```python
@@ -116,6 +175,87 @@ df.info()
 df = df.dropna(axis = 1, how = 'all') #drops all the columns with empty values.
 df.columns
 ```
+**Output:**
+```text
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 192716 entries, 0 to 192715
+Data columns (total 53 columns):
+ #   Column                          Non-Null Count   Dtype         
+---  ------                          --------------   -----         
+ 0   unique_key                      192716 non-null  object        
+ 1   created_date                    192716 non-null  datetime64[ns]
+ 2   closed_date                     186874 non-null  datetime64[ns]
+ 3   agency                          192716 non-null  object        
+ 4   agency_name                     192716 non-null  object        
+ 5   complaint_type                  192716 non-null  object        
+ 6   descriptor                      192716 non-null  category      
+ 7   additional_details              6082 non-null    category      
+ 8   location_type                   192716 non-null  category      
+ 9   incident_zip                    192714 non-null  object        
+ 10  incident_address                192716 non-null  object        
+ 11  street_name                     192716 non-null  object        
+ 12  cross_street_1                  192453 non-null  object        
+ 13  cross_street_2                  192567 non-null  object        
+ 14  intersection_street_1           192439 non-null  object        
+ 15  intersection_street_2           192555 non-null  object        
+ 16  address_type                    192716 non-null  category      
+ 17  city                            190032 non-null  category      
+ 18  landmark                        184136 non-null  object        
+ 19  facility_type                   0 non-null       float64       
+ 20  status                          192716 non-null  category      
+ 21  due_date                        0 non-null       float64       
+ 22  resolution_description          185677 non-null  object        
+ 23  resolution_action_updated_date  186870 non-null  datetime64[ns]
+ 24  community_board                 192714 non-null  object        
+ 25  council_district                191482 non-null  Int64         
+ 26  police_precinct                 192467 non-null  Int64         
+ 27  bbl                             185973 non-null  object        
+ 28  borough                         192714 non-null  category      
+ 29  x_coordinate_state_plane        191486 non-null  Int64         
+ 30  y_coordinate_state_plane        191488 non-null  Int64         
+ 31  open_data_channel_type          192716 non-null  category      
+ 32  park_facility_name              192716 non-null  object        
+ 33  park_borough                    192714 non-null  object        
+ 34  vehicle_type                    0 non-null       float64       
+ 35  taxi_company_borough            0 non-null       float64       
+ 36  taxi_pick_up_location           0 non-null       float64       
+ 37  bridge_highway_name             0 non-null       float64       
+ 38  bridge_highway_direction        0 non-null       float64       
+ 39  road_ramp                       0 non-null       float64       
+ 40  bridge_highway_segment          0 non-null       float64       
+ 41  latitude                        191486 non-null  float64       
+ 42  longitude                       191486 non-null  float64       
+ 43  location                        191486 non-null  object        
+ 44  year                            192716 non-null  int32         
+ 45  month                           192716 non-null  int32         
+ 46  year_month                      192716 non-null  period[M]     
+ 47  day_of_week                     192716 non-null  category      
+ 48  hour                            192716 non-null  int32         
+ 49  season                          192716 non-null  category      
+ 50  resolution_days                 186874 non-null  float64       
+ 51  community_board_num             191926 non-null  Int64         
+ 52  inspection_outcome              192716 non-null  category      
+dtypes: Int64(5), category(11), datetime64[ns](3), float64(12), int32(3), object(18), period[M](1)
+memory usage: 62.5+ MB
+Index(['unique_key', 'created_date', 'closed_date', 'agency', 'agency_name',
+       'complaint_type', 'descriptor', 'additional_details', 'location_type',
+       'incident_zip', 'incident_address', 'street_name', 'cross_street_1',
+       'cross_street_2', 'intersection_street_1', 'intersection_street_2',
+       'address_type', 'city', 'landmark', 'status', 'resolution_description',
+       'resolution_action_updated_date', 'community_board', 'council_district',
+       'police_precinct', 'bbl', 'borough', 'x_coordinate_state_plane',
+       'y_coordinate_state_plane', 'open_data_channel_type',
+       'park_facility_name', 'park_borough', 'latitude', 'longitude',
+       'location', 'year', 'month', 'year_month', 'day_of_week', 'hour',
+       'season', 'resolution_days', 'community_board_num',
+       'inspection_outcome'],
+      dtype='object')
+```
+The dataset should now look like this:
+```python
+df
+```
+
 ```python
 # Creating Lists of Column types
 time_columns = ['created_date', 'closed_date', 'year', 'month', 'year_month',
@@ -144,7 +284,10 @@ print("Duplicate unique keys:", df["unique_key"].duplicated().sum())
 ```python
 # Missing Values in Dataset
 df.isnull().sum().sort_values(ascending=False)
+
 ```
+There are quiet a few missing values in this dataset. We will now have to handle the missing values. The first thing we will do is drop the column 'additional_details' since majority of it is missing.
+
 ```python
 # Drop additional_details as most of its values are missing
 df = df.drop(columns=["additional_details"])
@@ -165,9 +308,17 @@ df.loc[df["resolution_description"].isna(),"status"].value_counts(dropna=False)
 print("Missing landmark:",round(df["landmark"].isna().mean()*100,3))
 # Landmark is missing 4.452% of records
 ```
+**Output:**
+```text
+Missing landmark: 4.452
+```
 ```python
 print("Missing BBL %:",round(df["bbl"].isna().mean()*100,3))
 # BBL is missing 3.499% of records, not every complaint has it
+```
+**Output:**
+```text
+Missing BBL %: 3.499
 ```
 ```python
 cols = ["latitude", "longitude", "location","x_coordinate_state_plane", "y_coordinate_state_plane"]
@@ -183,6 +334,36 @@ cols = ["city", "council_district", "community_board_num", "police_precinct", "b
 ```python
 for col in ["borough", "status", "descriptor", "open_data_channel_type"]:
     print(df[col].value_counts(dropna=False))
+```
+**Output:**
+```text
+borough
+BROOKLYN         71485
+MANHATTAN        51529
+QUEENS           32374
+BRONX            30971
+STATEN ISLAND     6345
+Unspecified         10
+NaN                  2
+Name: count, dtype: int64
+status
+Closed         186632
+In Progress      6082
+Unspecified         2
+Name: count, dtype: int64
+descriptor
+Rat Sighting                    122051
+Condition Attracting Rodents     34469
+Signs of Rodents                 22693
+Mouse Sighting                   13460
+Rodent Bite - PCS Only              43
+Name: count, dtype: int64
+open_data_channel_type
+PHONE     71197
+MOBILE    69649
+ONLINE    51854
+OTHER        16
+Name: count, dtype: int64
 ```
 ```python
 # Replace 2 missing borough values with "Unspecified" category
@@ -203,6 +384,10 @@ df.loc[invalid_dates, "resolution_days"] = pd.NA
 
 print("Dates fixed:",invalid_dates.sum())
 ```
+**Output:**
+```text
+Dates fixed: 4
+```
 ```python
 df.isnull().sum().sort_values(ascending=False)
 # closed_date,resolution_days are complaints in progress
@@ -210,6 +395,7 @@ df.isnull().sum().sort_values(ascending=False)
 # landmark,bbl,city,coordinates are not there for all complaint
 # small missing counts in zip,community board and the rest are not worth deleting valid complaints for
 ```
+After all the cleaning this is how our data looks like:
 ```python
 #Final Check
 print("Final shape:", df.shape)
@@ -219,7 +405,21 @@ print("Negative resolution days:", (df["resolution_days"]<0).sum())
 print("Missing created dates:", df["created_date"].isna().sum())
 print(df["complaint_type"].value_counts())
 ```
-# Data Exploration and Summary Statistics
+**Output:**
+```text
+Final shape: (192716, 43)
+Duplicate rows: 0
+Duplicate unique keys: 0
+Negative resolution days: 0
+Missing created dates: 0
+complaint_type
+Rodent    192716
+Name: count, dtype: int64
+```
+
+# 3. Data Exploration and Summary Statistics
+
+We are now going to take a closer look at our data via data exploration and summary statistics. Each row represents a service request submitted and the features for each complaint are the: date, borough, zip code, location, and complaint details. Our dataset contains both numerical and categorical data, so we will have to run different exploratory measures. For our numerical features, we will be looking at the correlation scores across features and the summary statistics. We will also look to see if there are any boroughs that are overrepresented and how that could impact our analysis. The preprocessed data contains 192, 716 records and 44 features. After feature creations, we had a total of 53 features.
 
 ```python
 # Check correlations between numerical features
@@ -227,6 +427,8 @@ check_features = ['year', 'month', 'hour', 'resolution_days', 'latitude', 'longi
 
 df[check_features].corr().round(3)
 ```
+Most of the data have a weak correlation. Years and resolution days have a weak negative correlation of -0.153.
+
 ```python
 #Dataset overview
 print("Date range:", df["created_date"].min(), "to", df["created_date"].max())
@@ -235,7 +437,34 @@ print(df["descriptor"].value_counts())
 print("\nComplaints by borough:")
 print(df["borough"].value_counts())
 ```
-# Hypothesis Test 1: Weekdays v Weekends
+**Output:**
+```text
+Date range: 2021-01-01 07:18:13 to 2025-12-31 21:50:33
+Rodent complaint types:
+descriptor
+Rat Sighting                    122051
+Condition Attracting Rodents     34469
+Signs of Rodents                 22693
+Mouse Sighting                   13460
+Rodent Bite - PCS Only              43
+Name: count, dtype: int64
+
+Complaints by borough:
+borough
+BROOKLYN         71485
+MANHATTAN        51529
+QUEENS           32374
+BRONX            30971
+STATEN ISLAND     6345
+Unspecified         12
+Name: count, dtype: int64
+```
+Rat Sighting is the complaint type with the most records, with 122,051 observations recorded. Brooklyn is also the borough with the most complaints recorded, with 71,485 observations.
+
+# 4.1 Hypothesis Test 1: Weekdays v Weekends
+
+For our first hypothesis test, we will be looking to see if there is a difference between the weekdays and weekend. Our null hypothesis is that there is no difference between the average number of complaints during the weekday and the weekend. Our alternative hypothesis is that there is a difference between the average number of complaints during the weekday and the weekend. To run this experiment, we find the the number of complaints for the weekday and the weekend. After that we will run a t-test and find the p-value.
+
 ```python
 # convert individual complaint rows into daily complaint counts
 # Create daily complaint counts
@@ -251,6 +480,23 @@ print("\nNumber of days:", len(daily_counts))
 print("\nSummary by day type:")
 print(daily_counts.groupby("day_type")["complaint_count"].describe())
 ```
+**Output:**
+```text
+  created_date  complaint_count day_type
+0   2021-01-01               31  Weekday
+1   2021-01-02               44  Weekend
+2   2021-01-03               62  Weekend
+3   2021-01-04               94  Weekday
+4   2021-01-05              114  Weekday
+
+Number of days: 1826
+
+Summary by day type:
+           count        mean        std   min   25%    50%     75%    max
+day_type                                                                 
+Weekday   1304.0  116.791411  36.114226  16.0  92.0  116.0  143.00  231.0
+Weekend    522.0   77.432950  23.489131  14.0  62.0   78.0   93.75  139.0
+```
 ```python
 # Welch’s t-test to see if weekday and weekend means are significantly different (2 groups have different sample sizes,standard deviations)
 weekday_counts = daily_counts.loc[daily_counts["day_type"] == "Weekday", "complaint_count"]
@@ -260,6 +506,12 @@ t_stat, p_value = ttest_ind(weekday_counts, weekend_counts, equal_var=False)
 print("T-statistic:", round(t_stat, 3))
 print("P-value:", p_value)
 ```
+**Output:**
+```text
+T-statistic: 27.441
+P-value: 6.349682741508007e-134
+```
+We observed a T-statistic score of 27.441 and an extremely small p-value of about 6.3497e-134. With a p-value that small, we can reject our null hypothesis. Daily rodent complaints are significantly higher on the weekdays then the weekends. The average number of complaints per day was 116.8 on the weekdays and 77.4 complaints per day on the weekends. 
 ```python
 plt.figure(figsize=(7, 5))
 
@@ -277,7 +529,13 @@ ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 plt.show()
 ```
-# Hypothesis Test 2: ANOVA Borough Comparisons
+
+This boxplot shows the daily rodent complaints are higher on the weekdays then the weekends following the Welch's t-test results. We can also see that some days have an unusual high amount of recordings. We decided to keep this values, because it is likely they are valid reportings.
+
+# 4.2 Hypothesis Test 2: ANOVA Borough Comparisons
+
+For our second hypothesis test, we will be comparing the average number of rodent complaints for each borough. Our null hypothesis is that there is no difference between the boroughs on the average number of complaint. Our alternative hypothesis is that there is a difference in the average number of complaints in the boroughs. To run this experiment, we will group the data by each borough and then take the average of each group. Once we have done this, we will run an ANOVA test to calculate the F statistic and p-value.
+
 ```python
 borough_list = ["BROOKLYN","MANHATTAN","QUEENS", "BRONX", "STATEN ISLAND"]
 
@@ -301,6 +559,13 @@ f_stat, p_value = f_oneway(*groups)
 print("F-statistic:", round(f_stat,3))
 print("P-value:", "< 0.001" if p_value < 0.001 else p_value)
 ```
+**Output:**
+```text
+F-statistic: 3268.063
+P-value: < 0.001
+```
+After running an ANOVA test, we got a F-statistic of 3268.063 and a p-value less than 0.001. Since our p-value is less than 0.001, we will reject our null hypothesis. This means that our data shows there is a difference between the boroughs' average daily rodent complaints.
+
 ```python
 plt.figure(figsize=(9, 5))
 boroughs = ["BROOKLYN","MANHATTAN","QUEENS", "BRONX", "STATEN ISLAND"]
@@ -321,7 +586,12 @@ ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 plt.show()
 ```
-# Hypothesis Test 3: Correlation Today v Yesterday
+Our boxplot shows the difference in the daily average rodent complaints. It shows that Brooklyn had the highest average across the 5 boroughs, and Staten Island had the lowest.
+
+# 4.3 Hypothesis Test 3: Correlation Today v Yesterday
+
+For our final hypothesis test, we will look to see if there is a difference between yesterday and today's daily average rodent complaint. In order to do this we will create a yesterday column by shifting the the complaint count by one. Once we have done that, we will run a correlation test. Our null hypothesis is that there is no relationship between today and yesterday's rodent complaint count. Our alternative hypothesis is that there is a relationship between today and yesterday's complaint count.
+
 ```python
 # Previous day's complaint count
 daily_counts["yesterday_count"] = daily_counts["complaint_count"].shift(1)
@@ -335,6 +605,13 @@ value, corr_p = pearsonr(correlation_data["yesterday_count"], correlation_data["
 print("Correlation:", round(value, 3))
 print("P-value:", corr_p)
 ```
+**Output:**
+```text
+Correlation: 0.675
+P-value: 1.3052807227864546e-242
+```
+After running a Pearson's correlation, we got our R<sub>2<sub> of .675 and a p-value of 1.3053e-242. A R<sub>2<sub> score of .675 means there is a moderate positive relationship between yesterday and today's complaint count. A p-value that small means we can reject our null hypothesis, and there is a relationship between yesterday and today's complaint count.
+
 ```python
 plt.figure(figsize=(7, 5))
 
@@ -364,7 +641,16 @@ ax.lines[0].set_label(f"Trend line (r = {x.corr(y):.3f})")
 ax.legend(frameon=False)
 plt.show()
 ```
-# Machine Learning Analysis
+This scatter plot along with our trend line shows the moderate positive relationship between today and yesterday's complaint count. When there is a high complaint count the pervious day, it is likely there will be a high complaint count the following day.
+
+After running this analysis, we have found that day of the week and previous daily complaint count are important features. Complaints differ from weekdays and weekends, and consecutive days are positively correlated.
+
+# 5. Machine Learning Analysis
+
+For this analysis, we will be looking to answer the following question: Can past complaint counts predict count of rodent complaints for the next day? Using information from the previous days, the model will predict the next day's complaint count.
+
+For our input we will be using yesterday's count, last week's count, and the average count from the previous 7 days.
+
 ```python
 # One row per day
 daily_complaint_series = daily_counts.set_index("created_date")["complaint_count"]
@@ -389,6 +675,8 @@ y = daily_complaint_series.loc[X.index]
 
 X.head()
 ```
+After inputting our features, we will have to choose our model. We are going to train our data to include the years 2021 to 2023, and validate our data using 2024. Since the target is numerical, a regression models will be applied. We will try and run Linear Regression, Random Forest, and a Gradient Boosting models and see which one yields the highest mean absolute (MAE) value and R<sub>2<sub> score. Gradient Boosting will be ran with the default parameters and the random_state = 47 to ensure reproducibility.
+
 ```python
 # Using 2021 to 2023 for training and 2024 for validation
 train = X.index < "2024-01-01"
@@ -424,6 +712,22 @@ print("Gradient Boosting")
 print("MAE:", round(mean_absolute_error(y[val], gradient_pred), 3))
 print("R²:", round(r2_score(y[val], gradient_pred), 3))
 ```
+**Output:**
+```text
+Linear Regression
+MAE: 14.275
+R²: 0.718
+********************
+Random Forest
+MAE: 15.448
+R²: 0.674
+********************
+Gradient Boosting
+MAE: 14.255
+R²: 0.726
+```
+The Gradient Boosting model yielded the lowest MAE with a value of 14.255, and the highest R<sub>2<sub> score of .726. So we will train all our dataset using Gradient Boosting.
+
 ```python
 # Train on all data before 2025 and predict 2025
 model = GradientBoostingRegressor(random_state=47)
@@ -443,6 +747,13 @@ print("R²:", round(r2_score(actual_2025, pred_2025), 3))
 results = pd.DataFrame({"Actual": actual_2025,"Predicted": pred_2025})
 results.head(15)
 ```
+**Output:**
+```text
+MAE: 13.411
+R²: 0.763
+```
+After running a Gradient Boosting Model on the complete dataset, we got a MAE of 13.411 complaints per day and R<sub>2<sub> score of 0.763. That means the model found a strong positive relationship. Some of the predictions were close to the actual values, while some were far from it.
+
 ```python
 # Create a blank canvas for the model diagram
 fig, ax = plt.subplots(figsize=(8.2, 2.8))
@@ -509,7 +820,13 @@ draw_arrow((6.65, 2.01), (7.28, 2.01))
 fig.savefig("Figure_4_Model_Workflow.png", dpi=200, facecolor="white")
 plt.show()
 ```
-# Visualizations
+For each forecast, the model used four inputs known before the day began: yesterday’s complaint count, the count on the same weekday one week earlier, the average daily count over the previous seven days, and the weekday being predicted. We trained three models on 2021–2023 data and selected gradient boosting because it had the lowest mean absolute error on the 2024 validation data. We then retrained it using all eligible dates through 2024. For each day in 2025, the fitted model used the latest observed counts to predict how many rodent complaints the city would receive that day.
+ 
+
+# 6. Visualizations
+
+We will now use various types of graphs to illustrate our findings. The first will be a line graph to show daily rodent complaint versus the predicted values and actual values.
+
 ```python
 plt.figure(figsize=(12, 5))
 plt.plot(results.index, results['Actual'], label = 'Actual')
@@ -521,6 +838,10 @@ plt.ylabel('Complaints (per Day)')
 plt.legend()
 plt.show()
 ```
+This line plot shows the difference between the observed values and the predicted values. This visual shows that although the model might not have predicted the exact values, it still does a good job since the shape of the predicted values matches the shape of the actual values.
+
+Now, we will create a histogram showing the difference between predicted and actual values.
+
 ```python
 # Histogram of the Difference Between Predicted and Actual Values
 plt.figure(figsize=(12, 5))
@@ -531,6 +852,9 @@ plt.xlabel('Absolute forecast error (requests, rounded)')
 plt.title('Difference Between Actual and Predicted Value')
 plt.show()
 ```
+In this histogram, it looks to see the difference between the predicted and actual values. Most of the data has a difference less than 20. There appears to be a few outliers, since there are some data that has a difference more than 50.
+
+We will now use a boxplot to show the distribution of differences between predicted and actual values through the year.
 ```python
 plt.figure(figsize=(12, 5))
 results['Month'] = results.index.month
@@ -539,5 +863,23 @@ plt.title('Distribution of Differences Between Predicted and Actual Values')
 plt.xlabel('Month')
 plt.show()
 ```
-# Insights and Conclusions
+In this boxplot, it looks to see if there are any outliers of the difference. This plot focuses on each month. This data shows that there are about 10 outliers. This means there are a few days that the model did not predict very well. This could be due to various reasons outside the model's control.
 
+# 7. Insights and Conclusions
+  **7.1: Key Findings**
+
+Our data looked at the NYC rodent reports from 2021 to 2025. It covered data from all 5 boroughs. Using this data, we tested multiple hypotheses. Our first null hypothesis was that there is no difference between the mean daily count of reports between the weekday and weekends. After running a t-statistic test, we got an extremely small p-value of 6.3496e-134. Since our p-value is small, we reject the null hypothesis, and there is a difference between the average daily reporting on weekends and weekdays. Our next null hypothesis is that the average daily reporting of rodents is the same across all the boroughs. After running an ANOVA test, we got a F statistic of 3268.063 and a p value of less than 0.01. Since p-value was smaller than 0.05, we rejected the null hypothesis. Meaning there is a difference in the average daily rodent reporting between the 5 boroughs. It seems that Brooklyn had the highest average daily reporting. Our final null hypothesis was that there is no relation between the daily rodent reporting from the current day and the day before. After running a correlation test, we got pearson r 0.675 and a p-value of about 1.3053e-242. The pearson correlation coefficient shows there is a moderate positive relationship between the prior day and current day average rodent reporting. With a p-value so low, the null hypothesis is rejected, meaning there is a significant positive relationship between the prior day and current day average rodent reporting. Knowing information like when and where have the most complaints, can help government officials know where should more resources be used. It can also impact employees hours. For example, if there are less complaints made during the weekend then the amount of people scheduled on the weekday is not necessarily needed for the weekend.
+
+After running hypothesis tests, a machine learning model was created. Before finalizing what model would be best for our data, we tried a Linear Regression Model, Random Forest Model, and Gradient Boosting Model. The model that had the lowest mean absolute error (MAE) of about 14.255 was the Gradient Boosting Model. We re-ran the model using all data before 2025 and tested it on the 2025 data. The model got an MAE of 13.411 and an R-squared of 0.763. This means the model explained about 76.3% of the variation in daily rodent complaints.
+
+  **7.2: Connect to Research Question**
+
+The findings indicate that the number of complaints is not consistent across weekdays and weekends, nor across different boroughs. The correlation matrix suggests there is a positive correlation between complaint counts on adjacent days. Meanwhile, the Gradient Boosting model indicated that lagged complaint counts are useful in predicting future complaints, achieving an R-squared of 76. 3% on the 2025 test dataset.
+
+  **7.3: Limitations**
+
+A limitation to this is the data in question is reported rodent sightings and not necessarily actual rodent abundance, and reporting rates could differ across space and time. Other covariates like weather or the state of sanitation weren't accounted for in the model either.
+
+# 8. Limitations 
+
+Complaint data from NYC 311 could be subject to bias since certain neighborhoods or individuals might be more prone to file a complaint about rodents than others. Complaint counts do not necessarily represent the real number of rodents and we have used aggregated complaint counts while noting this constraint in our analysis. Therefore, complaint numbers should not be viewed as a direct proxy for the rodent population nor should they be used exclusively in resource allocation decisions.
