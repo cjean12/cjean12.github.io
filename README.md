@@ -286,7 +286,7 @@ print("Duplicate unique keys:", df["unique_key"].duplicated().sum())
 df.isnull().sum().sort_values(ascending=False)
 
 ```
-There are quiet a few missing values in this dataset. We will now have to handle the missing values. The first thing we will do is drop the column 'additional_details' since majority of it is missing.
+There are quite a few missing values in this dataset. We will now have to handle the missing values. The first thing we will do is drop the column 'additional_details' since the majority of it is missing.
 
 ```python
 # Drop additional_details as most of its values are missing
@@ -463,7 +463,7 @@ Rat Sighting is the complaint type with the most records, with 122,051 observati
 
 # 4.1 Hypothesis Test 1: Weekdays v Weekends
 
-For our first hypothesis test, we will be looking to see if there is a difference between the weekdays and weekend. Our null hypothesis is that there is no difference between the average number of complaints during the weekday and the weekend. Our alternative hypothesis is that there is a difference between the average number of complaints during the weekday and the weekend. To run this experiment, we find the the number of complaints for the weekday and the weekend. After that we will run a t-test and find the p-value.
+For our first hypothesis test, we will be looking to see if there is a difference between the weekdays and weekends. Our null hypothesis is that there is no difference between the average number of complaints during the weekday and the weekend. Our alternative hypothesis is that there is a difference between the average number of complaints during the weekday and the weekend. To run this experiment, we find the number of complaints for the weekday and the weekend. After that we will run a t-test and find the p-value.
 
 ```python
 # convert individual complaint rows into daily complaint counts
@@ -511,7 +511,7 @@ print("P-value:", p_value)
 T-statistic: 27.441
 P-value: 6.349682741508007e-134
 ```
-We observed a T-statistic score of 27.441 and an extremely small p-value of about 6.3497e-134. With a p-value that small, we can reject our null hypothesis. Daily rodent complaints are significantly higher on the weekdays then the weekends. The average number of complaints per day was 116.8 on the weekdays and 77.4 complaints per day on the weekends. 
+We observed a T-statistic score of 27.441 and an extremely small p-value of about 6.3497e-134. With a p-value that small, we can reject our null hypothesis. Daily rodent complaints are significantly higher on the weekdays than the weekends. The average number of complaints per day was 116.8 on the weekdays and 77.4 complaints per day on the weekends. 
 ```python
 plt.figure(figsize=(7, 5))
 
@@ -530,11 +530,11 @@ ax.spines["right"].set_visible(False)
 plt.show()
 ```
 
-This boxplot shows the daily rodent complaints are higher on the weekdays then the weekends following the Welch's t-test results. We can also see that some days have an unusual high amount of recordings. We decided to keep this values, because it is likely they are valid reportings.
+This boxplot shows the daily rodent complaints are higher on the weekdays then the weekends following the Welch's t-test results. We can also see that some days have an unusual high amount of recordings. We decided to keep these values, because it is likely they are valid reportings.
 
 # 4.2 Hypothesis Test 2: ANOVA Borough Comparisons
 
-For our second hypothesis test, we will be comparing the average number of rodent complaints for each borough. Our null hypothesis is that there is no difference between the boroughs on the average number of complaint. Our alternative hypothesis is that there is a difference in the average number of complaints in the boroughs. To run this experiment, we will group the data by each borough and then take the average of each group. Once we have done this, we will run an ANOVA test to calculate the F statistic and p-value.
+For our second hypothesis test, we will be comparing the average number of rodent complaints for each borough. Our null hypothesis is that there is no difference between the boroughs on the average number of complaints. Our alternative hypothesis is that there is a difference in the average number of complaints in the boroughs. To run this experiment, we will group the data by each borough and then take the average of each group. Once we have done this, we will run an ANOVA test to calculate the F statistic and p-value.
 
 ```python
 borough_list = ["BROOKLYN","MANHATTAN","QUEENS", "BRONX", "STATEN ISLAND"]
@@ -590,7 +590,7 @@ Our boxplot shows the difference in the daily average rodent complaints. It show
 
 # 4.3 Hypothesis Test 3: Correlation Today v Yesterday
 
-For our final hypothesis test, we will look to see if there is a difference between yesterday and today's daily average rodent complaint. In order to do this we will create a yesterday column by shifting the the complaint count by one. Once we have done that, we will run a correlation test. Our null hypothesis is that there is no relationship between today and yesterday's rodent complaint count. Our alternative hypothesis is that there is a relationship between today and yesterday's complaint count.
+For our final hypothesis test, we will look to see if there is a difference between yesterday and today's daily average rodent complaint. In order to do this we will create a yesterday column by shifting the complaint count by one. Once we have done that, we will run a correlation test. Our null hypothesis is that there is no relationship between today and yesterday's rodent complaint count. Our alternative hypothesis is that there is a relationship between today and yesterday's complaint count.
 
 ```python
 # Previous day's complaint count
@@ -610,7 +610,7 @@ print("P-value:", corr_p)
 Correlation: 0.675
 P-value: 1.3052807227864546e-242
 ```
-After running a Pearson's correlation, we got our R<sub>2<sub> of .675 and a p-value of 1.3053e-242. A R<sub>2<sub> score of .675 means there is a moderate positive relationship between yesterday and today's complaint count. A p-value that small means we can reject our null hypothesis, and there is a relationship between yesterday and today's complaint count.
+After running Pearson's correlation, we got our R<sub>2<sub> of .675 and a p-value of 1.3053e-242. A R<sub>2<sub> score of .675 means there is a moderate positive relationship between yesterday and today's complaint count. A p-value that small means we can reject our null hypothesis, and there is a relationship between yesterday and today's complaint count.
 
 ```python
 plt.figure(figsize=(7, 5))
@@ -641,13 +641,13 @@ ax.lines[0].set_label(f"Trend line (r = {x.corr(y):.3f})")
 ax.legend(frameon=False)
 plt.show()
 ```
-This scatter plot along with our trend line shows the moderate positive relationship between today and yesterday's complaint count. When there is a high complaint count the pervious day, it is likely there will be a high complaint count the following day.
+This scatter plot along with our trend line shows the moderate positive relationship between today and yesterday's complaint count. When there is a high complaint count the previous day, it is likely there will be a high complaint count the following day.
 
 After running this analysis, we have found that day of the week and previous daily complaint count are important features. Complaints differ from weekdays and weekends, and consecutive days are positively correlated.
 
 # 5. Machine Learning Analysis
 
-For this analysis, we will be looking to answer the following question: Can past complaint counts predict count of rodent complaints for the next day? Using information from the previous days, the model will predict the next day's complaint count.
+For this analysis, we will be looking to answer the following question: Can past complaint counts predict the count of rodent complaints for the next day? Using information from the previous days, the model will predict the next day's complaint count.
 
 For our input we will be using yesterday's count, last week's count, and the average count from the previous 7 days.
 
@@ -675,7 +675,7 @@ y = daily_complaint_series.loc[X.index]
 
 X.head()
 ```
-After inputting our features, we will have to choose our model. We are going to train our data to include the years 2021 to 2023, and validate our data using 2024. Since the target is numerical, a regression models will be applied. We will try and run Linear Regression, Random Forest, and a Gradient Boosting models and see which one yields the highest mean absolute (MAE) value and R<sub>2<sub> score. Gradient Boosting will be ran with the default parameters and the random_state = 47 to ensure reproducibility.
+After inputting our features, we will have to choose our model. We are going to train our data to include the years 2021 to 2023, and validate our data using 2024. Since the target is numerical, a regression model will be applied. We will try to run Linear Regression, Random Forest, and Gradient Boosting models and see which one yields the highest mean absolute (MAE) value and R<sub>2<sub> score. Gradient Boosting will be run with the default parameters and the random_state = 47 to ensure reproducibility.
 
 ```python
 # Using 2021 to 2023 for training and 2024 for validation
@@ -825,7 +825,7 @@ For each forecast, the model used four inputs known before the day began: yester
 
 # 6. Visualizations
 
-We will now use various types of graphs to illustrate our findings. The first will be a line graph to show daily rodent complaint versus the predicted values and actual values.
+We will now use various types of graphs to illustrate our findings. The first will be a line graph to show daily rodent complaints versus the predicted values and actual values.
 
 ```python
 plt.figure(figsize=(12, 5))
@@ -852,7 +852,7 @@ plt.xlabel('Absolute forecast error (requests, rounded)')
 plt.title('Difference Between Actual and Predicted Value')
 plt.show()
 ```
-In this histogram, it looks to see the difference between the predicted and actual values. Most of the data has a difference less than 20. There appears to be a few outliers, since there are some data that has a difference more than 50.
+In this histogram, it looks to see the difference between the predicted and actual values. Most of the data has a difference of less than 20. There appears to be a few outliers, since there are some data that has a difference of more than 50.
 
 We will now use a boxplot to show the distribution of differences between predicted and actual values through the year.
 ```python
@@ -868,7 +868,7 @@ In this boxplot, it looks to see if there are any outliers of the difference. Th
 # 7. Insights and Conclusions
   **7.1: Key Findings**
 
-Our data looked at the NYC rodent reports from 2021 to 2025. It covered data from all 5 boroughs. Using this data, we tested multiple hypotheses. Our first null hypothesis was that there is no difference between the mean daily count of reports between the weekday and weekends. After running a t-statistic test, we got an extremely small p-value of 6.3496e-134. Since our p-value is small, we reject the null hypothesis, and there is a difference between the average daily reporting on weekends and weekdays. Our next null hypothesis is that the average daily reporting of rodents is the same across all the boroughs. After running an ANOVA test, we got a F statistic of 3268.063 and a p value of less than 0.01. Since p-value was smaller than 0.05, we rejected the null hypothesis. Meaning there is a difference in the average daily rodent reporting between the 5 boroughs. It seems that Brooklyn had the highest average daily reporting. Our final null hypothesis was that there is no relation between the daily rodent reporting from the current day and the day before. After running a correlation test, we got pearson r 0.675 and a p-value of about 1.3053e-242. The pearson correlation coefficient shows there is a moderate positive relationship between the prior day and current day average rodent reporting. With a p-value so low, the null hypothesis is rejected, meaning there is a significant positive relationship between the prior day and current day average rodent reporting. Knowing information like when and where have the most complaints, can help government officials know where should more resources be used. It can also impact employees hours. For example, if there are less complaints made during the weekend then the amount of people scheduled on the weekday is not necessarily needed for the weekend.
+Our data looked at the NYC rodent reports from 2021 to 2025. It covered data from all 5 boroughs. Using this data, we tested multiple hypotheses. Our first null hypothesis was that there is no difference between the mean daily count of reports between the weekday and weekends. After running a t-statistic test, we got an extremely small p-value of 6.3496e-134. Since our p-value is small, we reject the null hypothesis, and there is a difference between the average daily reporting on weekends and weekdays. Our next null hypothesis is that the average daily reporting of rodents is the same across all the boroughs. After running an ANOVA test, we got a F statistic of 3268.063 and a p value of less than 0.01. Since p-value was smaller than 0.05, we rejected the null hypothesis. Meaning there is a difference in the average daily rodent reporting between the 5 boroughs. It seems that Brooklyn had the highest average daily reporting. Our final null hypothesis was that there is no relation between the daily rodent reporting from the current day and the day before. After running a correlation test, we got pearson r 0.675 and a p-value of about 1.3053e-242. The Pearson correlation coefficient shows there is a moderate positive relationship between the prior day and current day average rodent reporting. With a p-value so low, the null hypothesis is rejected, meaning there is a significant positive relationship between the prior day and current day average rodent reporting. Knowing information like when and where have the most complaints, can help government officials know where more resources should be used. It can also impact employees' hours. For example, if there are less complaints made during the weekend then the amount of people scheduled on the weekday is not necessarily needed for the weekend.
 
 After running hypothesis tests, a machine learning model was created. Before finalizing what model would be best for our data, we tried a Linear Regression Model, Random Forest Model, and Gradient Boosting Model. The model that had the lowest mean absolute error (MAE) of about 14.255 was the Gradient Boosting Model. We re-ran the model using all data before 2025 and tested it on the 2025 data. The model got an MAE of 13.411 and an R-squared of 0.763. This means the model explained about 76.3% of the variation in daily rodent complaints.
 
@@ -883,3 +883,6 @@ A limitation to this is the data in question is reported rodent sightings and no
 # 8. Limitations 
 
 Complaint data from NYC 311 could be subject to bias since certain neighborhoods or individuals might be more prone to file a complaint about rodents than others. Complaint counts do not necessarily represent the real number of rodents and we have used aggregated complaint counts while noting this constraint in our analysis. Therefore, complaint numbers should not be viewed as a direct proxy for the rodent population nor should they be used exclusively in resource allocation decisions.
+
+
+
