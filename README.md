@@ -260,6 +260,102 @@ The dataset should now look like this:
 ```python
 df
 ```
+**Output:**
+```text
+       unique_key        created_date         closed_date agency  \
+0        67348969 2025-12-31 21:50:33 2026-01-09 13:44:00  DOHMH   
+1        67348967 2025-12-31 21:34:11 2026-01-06 12:12:00  DOHMH   
+2        67348968 2025-12-31 20:54:18 2026-01-07 10:54:31  DOHMH   
+3        67345388 2025-12-31 20:09:51 2026-01-05 11:25:14  DOHMH   
+4        67346580 2025-12-31 19:01:21 2025-12-31 19:01:21  DOHMH   
+...           ...                 ...                 ...    ...   
+192711   48546584 2021-01-01 12:26:06 2021-01-19 11:01:43  DOHMH   
+192712   48545367 2021-01-01 12:07:05 2021-01-13 13:34:04  DOHMH   
+192713   48546497 2021-01-01 12:05:11 2021-01-01 12:05:11  DOHMH   
+192714   48545333 2021-01-01 09:54:42 2021-01-01 09:54:42  DOHMH   
+192715   48545964 2021-01-01 07:18:13 2021-01-12 11:12:00  DOHMH   
+
+                                    agency_name complaint_type  \
+0       Department of Health and Mental Hygiene         Rodent   
+1       Department of Health and Mental Hygiene         Rodent   
+2       Department of Health and Mental Hygiene         Rodent   
+3       Department of Health and Mental Hygiene         Rodent   
+4       Department of Health and Mental Hygiene         Rodent   
+...                                         ...            ...   
+192711  Department of Health and Mental Hygiene         Rodent   
+192712  Department of Health and Mental Hygiene         Rodent   
+192713  Department of Health and Mental Hygiene         Rodent   
+192714  Department of Health and Mental Hygiene         Rodent   
+192715  Department of Health and Mental Hygiene         Rodent   
+
+                          descriptor                 location_type  \
+0                       Rat Sighting  3+ Family Mixed Use Building   
+1                       Rat Sighting       3+ Family Apt. Building   
+2                       Rat Sighting  3+ Family Mixed Use Building   
+3                       Rat Sighting       3+ Family Apt. Building   
+4                   Signs of Rodents       3+ Family Apt. Building   
+...                              ...                           ...   
+192711                  Rat Sighting       3+ Family Apt. Building   
+192712              Signs of Rodents       3+ Family Apt. Building   
+192713                  Rat Sighting       3+ Family Apt. Building   
+192714  Condition Attracting Rodents         Other (Explain Below)   
+192715              Signs of Rodents       3+ Family Apt. Building   
+
+       incident_zip          incident_address  ...  \
+0             11375   100-25 QUEENS BOULEVARD  ...   
+1             11217         539 BERGEN STREET  ...   
+2             10025       950 COLUMBUS AVENUE  ...   
+3             10473     417 WHITE PLAINS ROAD  ...   
+4             11691       1261 CENTRAL AVENUE  ...   
+...             ...                       ...  ...   
+192711        10463  2630 KINGSBRIDGE TERRACE  ...   
+192712        11374             97-07 63 ROAD  ...   
+192713        11374             97-07 63 ROAD  ...   
+192714        11385        1923 PUTNAM AVENUE  ...   
+192715        10035             2400 2 AVENUE  ...   
+
+                                        location  year month year_month  \
+0       POINT (-73.853385496661 40.726848344855)  2025    12    2025-12   
+1       POINT (-73.972429604795 40.680307572764)  2025    12    2025-12   
+2       POINT (-73.962573996857 40.799657556389)  2025    12    2025-12   
+3       POINT (-73.856401581506 40.813973029887)  2025    12    2025-12   
+4       POINT (-73.748352764612 40.608141255885)  2025    12    2025-12   
+...                                          ...   ...   ...        ...   
+192711   POINT (-73.90598546285 40.869870725786)  2021     1    2021-01   
+192712  POINT (-73.860538333127 40.731084159748)  2021     1    2021-01   
+192713  POINT (-73.860538333127 40.731084159748)  2021     1    2021-01   
+192714  POINT (-73.903052919081 40.703872317877)  2021     1    2021-01   
+192715  POINT (-73.934432308961 40.801434546548)  2021     1    2021-01   
+
+       day_of_week hour  season resolution_days community_board_num  \
+0        Wednesday   21  Winter        8.662118                   6   
+1        Wednesday   21  Winter        5.609595                   8   
+2        Wednesday   20  Winter        6.583484                   7   
+3        Wednesday   20  Winter        4.635683                   9   
+4        Wednesday   19  Winter        0.000000                  14   
+...            ...  ...     ...             ...                 ...   
+192711      Friday   12  Winter       17.941400                   7   
+192712      Friday   12  Winter       12.060405                   6   
+192713      Friday   12  Winter        0.000000                   6   
+192714      Friday    9  Winter        0.000000                   5   
+192715      Friday    7  Winter       11.162350                  11   
+
+       inspection_outcome  
+0        Violations found  
+1        Violations found  
+2               No access  
+3        Violations found  
+4               Duplicate  
+...                   ...  
+192711          Duplicate  
+192712          Duplicate  
+192713             Passed  
+192714             Passed  
+192715          Duplicate  
+
+[192716 rows x 43 columns]
+
+```
 
 ```python
 # Creating Lists of Column types
@@ -291,6 +387,54 @@ print("Duplicate unique keys:", df["unique_key"].duplicated().sum())
 df.isnull().sum().sort_values(ascending=False)
 
 ```
+**Output:**
+```text
+ landmark                          8580
+resolution_description            7039
+bbl                               6743
+resolution_action_updated_date    5846
+closed_date                       5846
+resolution_days                   5846
+city                              2684
+council_district                  1234
+x_coordinate_state_plane          1230
+latitude                          1230
+location                          1230
+longitude                         1230
+y_coordinate_state_plane          1228
+community_board_num                790
+intersection_street_1              277
+cross_street_1                     263
+police_precinct                    249
+intersection_street_2              161
+cross_street_2                     149
+park_borough                         2
+incident_zip                         2
+community_board                      2
+unique_key                           0
+agency_name                          0
+complaint_type                       0
+agency                               0
+created_date                         0
+street_name                          0
+incident_address                     0
+location_type                        0
+descriptor                           0
+borough                              0
+status                               0
+address_type                         0
+open_data_channel_type               0
+year                                 0
+park_facility_name                   0
+month                                0
+year_month                           0
+hour                                 0
+day_of_week                          0
+season                               0
+inspection_outcome                   0
+dtype: int64
+
+```
 There are quite a few missing values in this dataset. We will now have to handle the missing values. The first thing we will do is drop the column 'additional_details' since the majority of it is missing.
 
 ```python
@@ -301,13 +445,39 @@ df = df.drop(columns=["additional_details"])
 df.loc[df["closed_date"].isna(), "status"].value_counts(dropna=False)
 # Missing closed dates are still in progress so will keep them
 ```
+**Output:**
+```text
+ status
+In Progress    5844
+Unspecified       2
+Closed            0
+Name: count, dtype: int64
+
+```
+
 ```python
 df.loc[(df["closed_date"].isna())&(df["status"]=="Unspecified"),["unique_key", "created_date", "status", "resolution_description"]]
 # 2 complaints only have unspecified status without resolution information, will keep them as the complaint records are still valid
 ```
+**Output:**
+```text
+       unique_key        created_date       status resolution_description
+123259   55378285 2022-09-12 07:19:17  Unspecified                    NaN
+125222   55224677 2022-08-27 14:34:42  Unspecified                    NaN
+```
+
 ```python
 df.loc[df["resolution_description"].isna(),"status"].value_counts(dropna=False)
 # inspection_outcome feature labels these as "No resolution recorded"
+```
+**Output:**
+```
+ status
+In Progress    5844
+Closed         1193
+Unspecified       2
+Name: count, dtype: int64
+
 ```
 ```python
 print("Missing landmark:",round(df["landmark"].isna().mean()*100,3))
@@ -331,10 +501,30 @@ cols = ["latitude", "longitude", "location","x_coordinate_state_plane", "y_coord
 (df[cols].isna().mean()*100).round(3)
 # Geographic coordinates are missing in only 0.64% of records
 ```
+**Output:**
+```text
+latitude                    0.638
+longitude                   0.638
+location                    0.638
+x_coordinate_state_plane    0.638
+y_coordinate_state_plane    0.637
+dtype: float64
+```
+
 ```python
 cols = ["city", "council_district", "community_board_num", "police_precinct", "borough", "incident_zip"]
 
 (df[cols].isna().mean()*100).round(2)
+```
+**Output:**
+```text
+city                   1.39
+council_district       0.64
+community_board_num    0.41
+police_precinct        0.13
+borough                0.00
+incident_zip           0.00
+dtype: float64
 ```
 ```python
 for col in ["borough", "status", "descriptor", "open_data_channel_type"]:
@@ -378,9 +568,30 @@ df["borough"] = df["borough"].fillna("Unspecified")
 print("Invalid resolution days:", (df["resolution_days"]<0).sum())
 df["resolution_days"].describe()
 ```
+**Output:**
+```text
+Invalid resolution days: 0
+count    186870.000000
+mean          3.382331
+std          13.685673
+min           0.000000
+25%           0.000000
+50%           0.000000
+75%           0.933102
+max         330.108345
+Name: resolution_days, dtype: float64
+```
+
 ```python
 df.loc[df["resolution_days"]<0,["unique_key", "created_date", "closed_date", "status", "resolution_days"]]
 ```
+**Output:**
+```text
+Empty DataFrame
+Columns: [unique_key, created_date, closed_date, status, resolution_days]
+Index: []
+```
+
 ```python
 # Fix complaint dates where closed_date is earlier than created_date
 invalid_dates = df["closed_date"] < df["created_date"]
@@ -400,6 +611,54 @@ df.isnull().sum().sort_values(ascending=False)
 # landmark,bbl,city,coordinates are not there for all complaint
 # small missing counts in zip,community board and the rest are not worth deleting valid complaints for
 ```
+**Output:**
+```text
+landmark                          8580
+resolution_description            7039
+bbl                               6743
+resolution_action_updated_date    5846
+closed_date                       5846
+resolution_days                   5846
+city                              2684
+council_district                  1234
+x_coordinate_state_plane          1230
+latitude                          1230
+location                          1230
+longitude                         1230
+y_coordinate_state_plane          1228
+community_board_num                790
+intersection_street_1              277
+cross_street_1                     263
+police_precinct                    249
+intersection_street_2              161
+cross_street_2                     149
+park_borough                         2
+incident_zip                         2
+community_board                      2
+unique_key                           0
+agency_name                          0
+complaint_type                       0
+agency                               0
+created_date                         0
+street_name                          0
+incident_address                     0
+location_type                        0
+descriptor                           0
+borough                              0
+status                               0
+address_type                         0
+open_data_channel_type               0
+year                                 0
+park_facility_name                   0
+month                                0
+year_month                           0
+hour                                 0
+day_of_week                          0
+season                               0
+inspection_outcome                   0
+dtype: int64
+```
+
 After all the cleaning this is how our data looks like:
 ```python
 #Final Check
@@ -432,6 +691,39 @@ check_features = ['year', 'month', 'hour', 'resolution_days', 'latitude', 'longi
 
 df[check_features].corr().round(3)
 ```
+**Output:**
+```text
+                           year  month   hour  resolution_days  latitude  \
+year                      1.000 -0.074  0.007           -0.153    -0.006   
+month                    -0.074  1.000 -0.005           -0.018     0.004   
+hour                      0.007 -0.005  1.000           -0.000    -0.004   
+resolution_days          -0.153 -0.018 -0.000            1.000    -0.071   
+latitude                 -0.006  0.004 -0.004           -0.071     1.000   
+longitude                -0.001  0.004 -0.016            0.024     0.383   
+x_coordinate_state_plane -0.001  0.004 -0.016            0.024     0.382   
+y_coordinate_state_plane -0.006  0.004 -0.004           -0.071     1.000   
+
+                          longitude  x_coordinate_state_plane  \
+year                         -0.001                    -0.001   
+month                         0.004                     0.004   
+hour                         -0.016                    -0.016   
+resolution_days               0.024                     0.024   
+latitude                      0.383                     0.382   
+longitude                     1.000                     1.000   
+x_coordinate_state_plane      1.000                     1.000   
+y_coordinate_state_plane      0.383                     0.382   
+
+                          y_coordinate_state_plane  
+year                                        -0.006  
+month                                        0.004  
+hour                                        -0.004  
+resolution_days                             -0.071  
+latitude                                     1.000  
+longitude                                    0.383  
+x_coordinate_state_plane                     0.382  
+y_coordinate_state_plane                     1.000  
+```
+
 Most of the data have a weak correlation. Years and resolution days have a weak negative correlation of -0.153.
 
 ```python
@@ -535,7 +827,7 @@ ax.spines["right"].set_visible(False)
 plt.show()
 ```
 
-This boxplot shows the daily rodent complaints are higher on the weekdays then the weekends following the Welch's t-test results. We can also see that some days have an unusual high amount of recordings. We decided to keep these values, because it is likely they are valid reportings.
+This [boxplot](https://github.com/cjean12/cjean12.github.io/blob/main/Rodent_Complaint_Weekdays_Weekends.png) shows the daily rodent complaints are higher on the weekdays then the weekends following the Welch's t-test results. We can also see that some days have an unusual high amount of recordings. We decided to keep these values, because it is likely they are valid reportings.
 
 # 4.2 Hypothesis Test 2: ANOVA Borough Comparisons
 
@@ -554,6 +846,16 @@ borough_counts = borough_counts.reindex(index=pd.date_range("2021-01-01", "2025-
 
 borough_daily = (borough_counts.rename_axis("created_date").reset_index().melt(id_vars=["created_date"], var_name="borough", value_name="complaint_count"))
 borough_daily.groupby("borough")["complaint_count"].describe()
+```
+**Output:**
+```text
+                count       mean        std  min   25%   50%   75%   max
+borough                                                                 
+BRONX          1826.0  16.961117   7.074951  0.0  12.0  16.0  21.0  45.0
+BROOKLYN       1826.0  39.148412  16.163595  2.0  27.0  38.0  50.0  92.0
+MANHATTAN      1826.0  28.219606  10.412767  0.0  21.0  27.0  35.0  65.0
+QUEENS         1826.0  17.729463   8.507091  1.0  11.0  17.0  23.0  57.0
+STATEN ISLAND  1826.0   3.474808   2.767853  0.0   1.0   3.0   5.0  31.0
 ```
 ```python
 groups = [borough_daily.loc[borough_daily["borough"] == borough,"complaint_count"]
@@ -590,7 +892,7 @@ ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 plt.show()
 ```
-Our boxplot shows the difference in the daily average rodent complaints. It shows that Brooklyn had the highest average across the 5 boroughs, and Staten Island had the lowest.
+Our [boxplot](https://github.com/cjean12/cjean12.github.io/blob/main/Rodent_Complaint_Daily.png) shows the difference in the daily average rodent complaints. It shows that Brooklyn had the highest average across the 5 boroughs, and Staten Island had the lowest.
 
 # 4.3 Hypothesis Test 3: Correlation Today v Yesterday
 
@@ -602,6 +904,16 @@ daily_counts["yesterday_count"] = daily_counts["complaint_count"].shift(1)
 correlation_data = daily_counts.dropna(subset=["complaint_count", "yesterday_count"])
 correlation_data[["complaint_count", "yesterday_count"]].head()
 ```
+**Output:**
+```text
+   complaint_count  yesterday_count
+1               44             31.0
+2               62             44.0
+3               94             62.0
+4              114             94.0
+5               76            114.0
+```
+
 ```python
 # Pearson correlation
 value, corr_p = pearsonr(correlation_data["yesterday_count"], correlation_data["complaint_count"])
@@ -645,7 +957,7 @@ ax.lines[0].set_label(f"Trend line (r = {x.corr(y):.3f})")
 ax.legend(frameon=False)
 plt.show()
 ```
-This scatter plot along with our trend line shows the moderate positive relationship between today and yesterday's complaint count. When there is a high complaint count the previous day, it is likely there will be a high complaint count the following day.
+This [scatter plot](https://github.com/cjean12/cjean12.github.io/blob/main/Correlation.png) along with our trend line shows the moderate positive relationship between today and yesterday's complaint count. When there is a high complaint count the previous day, it is likely there will be a high complaint count the following day.
 
 After running this analysis, we have found that day of the week and previous daily complaint count are important features. Complaints differ from weekdays and weekends, and consecutive days are positively correlated.
 
@@ -679,6 +991,33 @@ y = daily_complaint_series.loc[X.index]
 
 X.head()
 ```
+**Outpput:**
+```text
+              yesterday_count  last_week_count  last_7_day_average  \
+created_date                                                         
+2021-01-08               64.0             31.0           69.285714   
+2021-01-09               53.0             44.0           72.428571   
+2021-01-10               55.0             62.0           74.000000   
+2021-01-11               53.0             94.0           72.714286   
+2021-01-12               97.0            114.0           73.142857   
+
+              day_of_week_Monday  day_of_week_Saturday  day_of_week_Sunday  \
+created_date                                                                 
+2021-01-08                     0                     0                   0   
+2021-01-09                     0                     1                   0   
+2021-01-10                     0                     0                   1   
+2021-01-11                     1                     0                   0   
+2021-01-12                     0                     0                   0   
+
+              day_of_week_Thursday  day_of_week_Tuesday  day_of_week_Wednesday  
+created_date                                                                    
+2021-01-08                       0                    0                      0  
+2021-01-09                       0                    0                      0  
+2021-01-10                       0                    0                      0  
+2021-01-11                       0                    0                      0  
+2021-01-12                       0                    1                      0  
+```
+
 After inputting our features, we will have to choose our model. We are going to train our data to include the years 2021 to 2023, and validate our data using 2024. Since the target is numerical, a regression model will be applied. We will try to run Linear Regression, Random Forest, and Gradient Boosting models and see which one yields the highest mean absolute (MAE) value and R<sup>2</sup> score. Gradient Boosting will be run with the default parameters and the random_state = 47 to ensure reproducibility. To get a better sense of evaluation metrics, you can check out this [User Guide](https://scikit-learn.org/stable/modules/model_evaluation.html).
 
 ```python
@@ -746,6 +1085,12 @@ actual_2025 = y[test]
 
 print("MAE:", round(mean_absolute_error(actual_2025, pred_2025), 3))
 print("R²:", round(r2_score(actual_2025, pred_2025), 3))
+```
+**Output:**
+```text
+MAE: 13.411
+R²: 0.763
+```
 ```python
 # Actual vs predicted table
 results = pd.DataFrame({"Actual": actual_2025,"Predicted": pred_2025})
@@ -753,9 +1098,25 @@ results.head(15)
 ```
 **Output:**
 ```text
-MAE: 13.411
-R²: 0.763
+              Actual  Predicted
+created_date                   
+2025-01-01        53  57.142095
+2025-01-02        68  59.671380
+2025-01-03        78  60.977976
+2025-01-04        57  45.541016
+2025-01-05        36  57.598881
+2025-01-06        74  53.381470
+2025-01-07        84  68.688655
+2025-01-08        49  74.616182
+2025-01-09        73  59.469794
+2025-01-10        67  72.232502
+2025-01-11        57  47.580811
+2025-01-12        69  65.045828
+2025-01-13        96  79.558244
+2025-01-14        90  94.816370
+2025-01-15        61  91.515434
 ```
+
 After running a Gradient Boosting Model on the complete dataset, we got a MAE of 13.411 complaints per day and R<sup>2</sup> score of 0.763. That means the model found a strong positive relationship. Some of the predictions were close to the actual values, while some were far from it.
 
 ```python
@@ -825,7 +1186,7 @@ draw_arrow((6.65, 2.01), (7.28, 2.01))
 fig.savefig("Figure_4_Model_Workflow.png", dpi=200, facecolor="white")
 plt.show()
 ```
-For each forecast, the model used four inputs known before the day began: yesterday’s complaint count, the count on the same weekday one week earlier, the average daily count over the previous seven days, and the weekday being predicted. We trained three models on 2021–2023 data and selected gradient boosting because it had the lowest mean absolute error on the 2024 validation data. We then retrained it using all eligible dates through 2024. For each day in 2025, the fitted model used the latest observed counts to predict how many rodent complaints the city would receive that day.
+For each forecast, the model used four inputs known before the day began: yesterday’s complaint count, the count on the same weekday one week earlier, the average daily count over the previous seven days, and the weekday being predicted. See the visual [here](https://github.com/cjean12/cjean12.github.io/blob/main/Figure_4_Model_Workflow.png) We trained three models on 2021–2023 data and selected gradient boosting because it had the lowest mean absolute error on the 2024 validation data. We then retrained it using all eligible dates through 2024. For each day in 2025, the fitted model used the latest observed counts to predict how many rodent complaints the city would receive that day.
  
 
 # 6. Visualizations
@@ -845,7 +1206,7 @@ plt.show()
 ```
 
 
-This line plot shows the difference between the observed values and the predicted values. This visual shows that although the model might not have predicted the exact values, it still does a good job since the shape of the predicted values matches the shape of the actual values.
+This [line plot](https://github.com/cjean12/cjean12.github.io/blob/main/Predicted_v_Actual.png) shows the difference between the observed values and the predicted values. This visual shows that although the model might not have predicted the exact values, it still does a good job since the shape of the predicted values matches the shape of the actual values.
 
 Now, we will create a histogram showing the difference between predicted and actual values.
 
@@ -866,7 +1227,7 @@ plt.xlabel('Absolute forecast error (requests, rounded)')
 plt.title('Difference Between Actual and Predicted Value', fontweight='bold')
 plt.show()
 ```
-In this histogram, it looks to see the difference between the predicted and actual values. Most of the data has a difference of less than 20. There appears to be a few outliers, since there are some data that has a difference of more than 50.
+In this [histogram](https://github.com/cjean12/cjean12.github.io/blob/main/Difference_Distribution.png), it looks to see the difference between the predicted and actual values. Most of the data has a difference of less than 20. There appears to be a few outliers, since there are some data that has a difference of more than 50.
 
 We will now use a boxplot to show the distribution of differences between predicted and actual values through the year.
 ```python
@@ -879,7 +1240,7 @@ plt.xlabel('Month')
 plt.grid(axis="y", linestyle="--", alpha=0.25)
 plt.show()
 ```
-In this boxplot, it looks to see if there are any outliers of the difference. This plot focuses on each month. This data shows that there are about 10 outliers. This means there are a few days that the model did not predict very well. This could be due to various reasons outside the model's control.
+In this [boxplot](https://github.com/cjean12/cjean12.github.io/blob/main/Difference_Distribution_Monthly.png), it looks to see if there are any outliers of the difference. This plot focuses on each month. This data shows that there are about 10 outliers. This means there are a few days that the model did not predict very well. This could be due to various reasons outside the model's control.
 
 # 7. Insights and Conclusions
   **7.1: Key Findings**
