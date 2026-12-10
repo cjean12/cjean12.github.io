@@ -1257,9 +1257,10 @@ The findings indicate that the number of complaints is not consistent across wee
 
 A limitation to this is the data in question is reported rodent sightings and not necessarily actual rodent abundance, and reporting rates could differ across space and time. Other covariates like weather or the state of sanitation weren't accounted for in the model either.
 
-# 8. Limitations 
+#  8. Limitations
 
 Complaint data from NYC 311 could be subject to bias since certain neighborhoods or individuals might be more prone to file a complaint about rodents than others. Complaint counts do not necessarily represent the real number of rodents and we have used aggregated complaint counts while noting this constraint in our analysis. Therefore, complaint numbers should not be viewed as a direct proxy for the rodent population nor should they be used exclusively in resource allocation decisions.
+
 
 
 
