@@ -34,6 +34,11 @@ from sklearn.metrics import mean_absolute_error, r2_score
 ```    
 Once we have loaded our dataset to our python notebook we will rename and tidy up some of the columns with the following codes:
 ```python
+df = pd.read_csv(
+    "queryed_dataset.csv",
+    dtype={"Incident Zip": str, "Additional Details": str, "BBL": str},
+    low_memory=False,
+)
 df = df.rename(columns={
     "Problem (formerly Complaint Type)": "Complaint Type",
     "Problem Detail (formerly Descriptor)": "Descriptor",
@@ -572,14 +577,13 @@ boroughs = ["BROOKLYN","MANHATTAN","QUEENS", "BRONX", "STATEN ISLAND"]
 
 data = [borough_daily.loc[borough_daily["borough"] == borough, "complaint_count"] for borough in boroughs]
 
-plt.boxplot(data, tick_labels=boroughs)
+plt.boxplot(data, tick_labels=boroughs, medianprops={"color": "green"})
 
 plt.title("Daily Rodent Complaints by NYC Borough", fontsize=14, fontweight="bold", pad=12)
 plt.tight_layout()
 plt.xlabel("Borough")
 plt.ylabel("Daily Complaint Count")
 ax = plt.gca()
-ax.set_facecolor("#F8FAFC")
 ax.set_axisbelow(True)
 ax.grid(linestyle="--", alpha=0.25)
 ax.spines["top"].set_visible(False)
@@ -610,7 +614,7 @@ print("P-value:", corr_p)
 Correlation: 0.675
 P-value: 1.3052807227864546e-242
 ```
-After running Pearson's correlation, we got our R<sub>2<sub> of .675 and a p-value of 1.3053e-242. A R<sub>2<sub> score of .675 means there is a moderate positive relationship between yesterday and today's complaint count. A p-value that small means we can reject our null hypothesis, and there is a relationship between yesterday and today's complaint count.
+After running Pearson's correlation, we got our R<sup>2</sup> of .675 and a p-value of 1.3053e-242. A R<sup>2</sup> score of .675 means there is a moderate positive relationship between yesterday and today's complaint count. A p-value that small means we can reject our null hypothesis, and there is a relationship between yesterday and today's complaint count.
 
 ```python
 plt.figure(figsize=(7, 5))
@@ -629,8 +633,8 @@ plt.xlabel("Yesterday's Complaint Count")
 plt.ylabel("Today's Complaint Count")
 
 ax = plt.gca()
-ax.collections[0].set_color("teal")
-ax.lines[0].set_color("darkorange")
+ax.collections[0].set_color("green")
+ax.lines[0].set_color("red")
 ax.lines[0].set_linewidth(2.5)
 ax.set_facecolor("#F8FAFC")
 ax.set_axisbelow(True)
@@ -675,7 +679,7 @@ y = daily_complaint_series.loc[X.index]
 
 X.head()
 ```
-After inputting our features, we will have to choose our model. We are going to train our data to include the years 2021 to 2023, and validate our data using 2024. Since the target is numerical, a regression model will be applied. We will try to run Linear Regression, Random Forest, and Gradient Boosting models and see which one yields the highest mean absolute (MAE) value and R<sub>2<sub> score. Gradient Boosting will be run with the default parameters and the random_state = 47 to ensure reproducibility.
+After inputting our features, we will have to choose our model. We are going to train our data to include the years 2021 to 2023, and validate our data using 2024. Since the target is numerical, a regression model will be applied. We will try to run Linear Regression, Random Forest, and Gradient Boosting models and see which one yields the highest mean absolute (MAE) value and R<sup>2</sup> score. Gradient Boosting will be run with the default parameters and the random_state = 47 to ensure reproducibility. To get a better sense of evaluation metrics, you can check out this [User Guide](https://scikit-learn.org/stable/modules/model_evaluation.html).
 
 ```python
 # Using 2021 to 2023 for training and 2024 for validation
@@ -726,7 +730,7 @@ Gradient Boosting
 MAE: 14.255
 R²: 0.726
 ```
-The Gradient Boosting model yielded the lowest MAE with a value of 14.255, and the highest R<sub>2<sub> score of .726. So we will train all our dataset using Gradient Boosting.
+The Gradient Boosting model yielded the lowest MAE with a value of 14.255, and the highest R<sup>2</sup> score of .726. So we will train all our dataset using [Gradient Boosting](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.GradientBoostingRegressor.html).
 
 ```python
 # Train on all data before 2025 and predict 2025
@@ -752,11 +756,12 @@ results.head(15)
 MAE: 13.411
 R²: 0.763
 ```
-After running a Gradient Boosting Model on the complete dataset, we got a MAE of 13.411 complaints per day and R<sub>2<sub> score of 0.763. That means the model found a strong positive relationship. Some of the predictions were close to the actual values, while some were far from it.
+After running a Gradient Boosting Model on the complete dataset, we got a MAE of 13.411 complaints per day and R<sup>2</sup> score of 0.763. That means the model found a strong positive relationship. Some of the predictions were close to the actual values, while some were far from it.
 
 ```python
 # Create a blank canvas for the model diagram
-fig, ax = plt.subplots(figsize=(8.2, 2.8))
+# Create a blank canvas for the model diagram
+fig, ax = plt.subplots(figsize=(9, 3))
 fig.subplots_adjust(0, 0, 1, 1)
 ax.set(xlim=(0, 10), ylim=(0, 4))
 ax.axis("off")
@@ -829,27 +834,36 @@ We will now use various types of graphs to illustrate our findings. The first wi
 
 ```python
 plt.figure(figsize=(12, 5))
-plt.plot(results.index, results['Actual'], label = 'Actual')
-plt.plot(results.index, results['Predicted'], label = 'Predicted')
+plt.plot(results.index, results['Actual'], color='orange', label = 'Actual')
+plt.plot(results.index, results['Predicted'], color='purple', label = 'Predicted')
 
-plt.title('Predicted vs Actual Daily Rodent Complaints in 2025')
+plt.title('Predicted vs Actual Daily Rodent Complaints in 2025', fontsize=14, fontweight='bold')
 plt.xlabel('Date')
 plt.ylabel('Complaints (per Day)')
-plt.legend()
+plt.legend(loc="upper right", frameon=False)
 plt.show()
 ```
+
+
 This line plot shows the difference between the observed values and the predicted values. This visual shows that although the model might not have predicted the exact values, it still does a good job since the shape of the predicted values matches the shape of the actual values.
 
 Now, we will create a histogram showing the difference between predicted and actual values.
 
 ```python
 # Histogram of the Difference Between Predicted and Actual Values
+# Histogram of the Difference Between Predicted and Actual Values
 plt.figure(figsize=(12, 5))
-results['Difference'] = abs(round(results.Actual - results.Predicted, 0))
-sns.histplot(results['Difference'])
+sns.histplot(
+    data=results,
+    x="Difference",
+    hue=error_group,
+    multiple="stack",
+    palette={"50 or fewer": "lightpink", "Over 50": "#C2185B"},
+    edgecolor="black",
+    alpha=0.85)
 plt.ylabel('Number of Days')
 plt.xlabel('Absolute forecast error (requests, rounded)')
-plt.title('Difference Between Actual and Predicted Value')
+plt.title('Difference Between Actual and Predicted Value', fontweight='bold')
 plt.show()
 ```
 In this histogram, it looks to see the difference between the predicted and actual values. Most of the data has a difference of less than 20. There appears to be a few outliers, since there are some data that has a difference of more than 50.
@@ -858,9 +872,11 @@ We will now use a boxplot to show the distribution of differences between predic
 ```python
 plt.figure(figsize=(12, 5))
 results['Month'] = results.index.month
-sns.boxplot(data = results, x = 'Month', y = 'Difference')
+sns.boxplot(data = results, x = 'Month', y = 'Difference', color='lightblue', boxprops={'alpha': 0.4},
+            medianprops={'color': 'blue', 'linewidth': 2})
 plt.title('Distribution of Differences Between Predicted and Actual Values')
 plt.xlabel('Month')
+plt.grid(axis="y", linestyle="--", alpha=0.25)
 plt.show()
 ```
 In this boxplot, it looks to see if there are any outliers of the difference. This plot focuses on each month. This data shows that there are about 10 outliers. This means there are a few days that the model did not predict very well. This could be due to various reasons outside the model's control.
@@ -883,6 +899,7 @@ A limitation to this is the data in question is reported rodent sightings and no
 # 8. Limitations 
 
 Complaint data from NYC 311 could be subject to bias since certain neighborhoods or individuals might be more prone to file a complaint about rodents than others. Complaint counts do not necessarily represent the real number of rodents and we have used aggregated complaint counts while noting this constraint in our analysis. Therefore, complaint numbers should not be viewed as a direct proxy for the rodent population nor should they be used exclusively in resource allocation decisions.
+
 
 
 
